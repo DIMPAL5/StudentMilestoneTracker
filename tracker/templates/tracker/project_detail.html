@@ -1,0 +1,265 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="hero-box mb-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-8">
+
+            <h1 class="fw-bold mb-3">
+                {{ project.title }}
+            </h1>
+
+            <p class="mb-3 fs-5">
+                {{ project.description }}
+            </p>
+
+            {% if project.status == "COMPLETED" %}
+                <span class="badge bg-success fs-6">Completed</span>
+            {% elif project.status == "ACTIVE" %}
+                <span class="badge bg-primary fs-6">Active</span>
+            {% else %}
+                <span class="badge bg-secondary fs-6">Pending</span>
+            {% endif %}
+
+        </div>
+
+        <div class="col-lg-4 text-center mt-4 mt-lg-0">
+            <i class="bi bi-kanban-fill"
+               style="font-size:7rem;opacity:.9;"></i>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row">
+
+    <!-- LEFT -->
+    <div class="col-lg-8">
+
+        <!-- DETAILS -->
+        <div class="card mb-4">
+
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Project Overview</h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Domain</strong><br>
+                        {{ project.domain }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Created</strong><br>
+                        {{ project.created_at|date:"M d, Y" }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Guide</strong><br>
+
+                        {% if project.guide %}
+                            {{ project.guide.user.get_full_name|default:project.guide.user.username }}
+                        {% else %}
+                            <span class="text-muted">Not Assigned</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Completion</strong>
+
+                        <div class="progress mt-2" style="height:22px;">
+
+                            <div class="progress-bar bg-success"
+                                 data-width="{{ project.completion_percentage }}">
+                                {{ project.completion_percentage }}%
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TEAM -->
+        <div class="card mb-4">
+
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Team Members</h5>
+            </div>
+
+            <div class="card-body">
+
+                <ul class="list-group list-group-flush">
+
+                    <li class="list-group-item">
+                        <strong>Leader:</strong>
+                        {{ project.team_leader }}
+
+                        <br>
+
+                        <small class="text-muted">
+                            {{ project.team_leader_email }}
+                            |
+                            {{ project.team_leader_phone }}
+                        </small>
+                    </li>
+
+                    {% if project.team_member_2 %}
+                    <li class="list-group-item">{{ project.team_member_2 }}</li>
+                    {% endif %}
+
+                    {% if project.team_member_3 %}
+                    <li class="list-group-item">{{ project.team_member_3 }}</li>
+                    {% endif %}
+
+                    {% if project.team_member_4 %}
+                    <li class="list-group-item">{{ project.team_member_4 }}</li>
+                    {% endif %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- MILESTONES -->
+        <div class="card">
+
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+
+                <h5 class="mb-0">Milestones</h5>
+
+                <a href="{% url 'tracker:milestone_upload' project.pk %}"
+                   class="btn btn-sm btn-primary">
+                    Upload
+                </a>
+
+            </div>
+
+            <div class="card-body">
+
+                {% for m in milestones %}
+
+                <div class="border rounded p-3 mb-3">
+
+                    <h6 class="mb-1">
+                        {{ m.stage }}
+                    </h6>
+
+                    <small class="text-muted">
+                        Version {{ m.version }}
+                        |
+                        {{ m.submitted_at|date:"M d, Y" }}
+                    </small>
+
+                    {% if m.reviewed %}
+                        <span class="badge bg-success ms-2">Reviewed</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark ms-2">Pending</span>
+                    {% endif %}
+
+                </div>
+
+                {% empty %}
+
+                <p class="text-muted mb-0">
+                    No milestones uploaded yet.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-lg-4">
+
+        {% if evaluation %}
+        <div class="card mb-4">
+
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Evaluation</h5>
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    <strong>Guide Rating:</strong><br>
+                    {{ evaluation.guide_rating|default:"Pending" }}
+                </p>
+
+                <p>
+                    <strong>Coordinator:</strong><br>
+                    {{ evaluation.coordinator_approval }}
+                </p>
+
+                <p>
+                    <strong>Publication:</strong><br>
+                    {{ evaluation.publication_status }}
+                </p>
+
+                <p class="mb-0">
+                    <strong>Total Marks:</strong><br>
+                    {{ evaluation.total_marks }}
+                </p>
+
+            </div>
+
+        </div>
+        {% endif %}
+
+        <!-- ACTIONS -->
+        <div class="card">
+
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+
+            <div class="card-body">
+
+                <a href="{% url 'tracker:milestone_upload' project.pk %}"
+                   class="btn btn-primary w-100 mb-2">
+                    Upload Milestone
+                </a>
+
+                {% if project.guide %}
+                <a href="{% url 'tracker:guide_evaluation' project.pk %}"
+                   class="btn btn-outline-primary w-100">
+                    Guide Evaluation
+                </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".progress-bar").forEach(function(bar){
+        bar.style.width = bar.getAttribute("data-width") + "%";
+    });
+});
+</script>
+
+{% endblock %}
