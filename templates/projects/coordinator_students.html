@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex justify-between align-center mb-4">
+    <h2>Pending Student Approvals</h2>
+    <a href="{% url 'projects:dashboard' %}" class="btn btn-outline">Back to Dashboard</a>
+</div>
+
+<div class="grid grid-3">
+    {% for req in pending_students %}
+    <div class="glass glass-card">
+        <h4>{{ req.student.get_full_name|default:req.student.username }}</h4>
+        <p class="text-muted mt-2">Team: {{ req.team.title }}</p>
+        <p class="text-muted text-sm">USN: {{ req.student.student_profile.usn }}</p>
+        <div class="mt-4">
+            <a href="{% url 'projects:coordinator_approve_student' req.id %}" class="btn btn-primary w-100 text-center">Verify & Approve</a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="glass glass-card" style="grid-column: span 3; text-align: center;">
+        <p class="text-muted">No pending student approvals.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

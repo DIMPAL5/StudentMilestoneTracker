@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{% block title %}Project Tracker{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- Desktop Navbar -->
+    <nav class="navbar glass">
+        <a href="{% url 'projects:dashboard' %}" class="nav-brand">ProjectTracker</a>
+        
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                <span style="font-weight: 500; color: var(--primary);">{{ user.get_full_name|default:user.username }} ({{ user.get_role_display }})</span>
+                <a href="{% url 'projects:dashboard' %}"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="{% url 'accounts:logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            {% else %}
+                <a href="{% url 'accounts:login' %}">Login</a>
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary" style="color: white;">Register</a>
+            {% endif %}
+            <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Toast Messages -->
+        <div id="toast-container">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    {% if user.is_authenticated %}
+    <nav class="bottom-nav glass">
+        <a href="{% url 'projects:dashboard' %}" class="nav-brand" style="font-size: 1.2rem;"><i class="fas fa-home"></i></a>
+        <a href="#" class="nav-brand" style="font-size: 1.2rem; color: var(--text-main);"><i class="fas fa-bell"></i></a>
+        <a href="{% url 'accounts:logout' %}" class="nav-brand" style="font-size: 1.2rem; color: var(--text-main);"><i class="fas fa-user"></i></a>
+        <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn-mobile" style="margin:0;">
+            <i class="fas fa-moon"></i>
+        </button>
+    </nav>
+    {% endif %}
+
+    <script>
+        // Theme toggle logic
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            const icons = document.querySelectorAll('.theme-toggle i');
+            icons.forEach(i => {
+                i.className = newTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+            });
+        }
+
+        // Initialize theme
+        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        const icons = document.querySelectorAll('.theme-toggle i');
+        icons.forEach(i => {
+            i.className = savedTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+        });
+        
+        // Auto-dismiss alerts
+        setTimeout(() => {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 300);
+            });
+        }, 5000);
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

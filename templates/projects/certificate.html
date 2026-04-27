@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of Completion - {{ team.title }}</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .certificate-wrapper {
+            background: white;
+            padding: 20px;
+            border: 2px solid #ccc;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 900px;
+            width: 100%;
+        }
+        .certificate-inner {
+            border: 5px solid #1e3a8a;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+        }
+        .certificate-inner::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid #1e3a8a;
+            pointer-events: none;
+        }
+        h1 {
+            color: #1e3a8a;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        h2 {
+            color: #4b5563;
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            font-weight: normal;
+        }
+        .content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #374151;
+            margin-bottom: 50px;
+        }
+        .project-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin: 20px 0;
+            text-decoration: underline;
+        }
+        .signatures {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding: 0 40px;
+        }
+        .signature-line {
+            width: 250px;
+            border-top: 2px solid #000;
+            padding-top: 10px;
+            font-weight: bold;
+            color: #1f2937;
+        }
+        .date-badge {
+            margin-top: 40px;
+            font-style: italic;
+            color: #6b7280;
+        }
+        @media print {
+            body {
+                background: white;
+                margin: 0;
+                padding: 0;
+            }
+            .certificate-wrapper {
+                box-shadow: none;
+                border: none;
+            }
+        }
+        .print-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #1e3a8a;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: sans-serif;
+            font-size: 1rem;
+        }
+        @media print {
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn" onclick="window.print()">Print Certificate</button>
+    
+    <div class="certificate-wrapper">
+        <div class="certificate-inner">
+            <h1>Certificate of Completion</h1>
+            <h2>This is to certify that the project team</h2>
+            
+            <div class="content">
+                has successfully completed their final year project titled:
+                <div class="project-title">{{ team.title }}</div>
+                under the guidance of <strong>{% if team.guide %}{{ team.guide.get_full_name }}{% else %}Assigned Guide{% endif %}</strong>.
+            </div>
+            
+            <div class="content" style="font-size: 1rem;">
+                <strong>Team Members:</strong><br>
+                {{ team.leader.get_full_name|default:team.leader.username }} (Leader)<br>
+                {% for member in team.join_requests.all %}
+                    {% if member.status == 'ACCEPTED' and member.student != team.leader %}
+                        {{ member.student.get_full_name|default:member.student.username }}<br>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="date-badge">
+                Awarded on {{ team.created_at|date:"F d, Y" }}
+            </div>
+
+            <div class="signatures">
+                <div class="signature-line">
+                    Project Guide<br>
+                    <span style="font-weight: normal; font-size: 0.9rem;">{% if team.guide %}{{ team.guide.get_full_name }}{% endif %}</span>
+                </div>
+                <div class="signature-line">
+                    Head of Department
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

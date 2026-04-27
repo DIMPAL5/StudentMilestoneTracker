@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex justify-center align-center" style="min-height: 80vh;">
+    <div class="glass glass-card" style="width: 100%; max-width: 400px;">
+        <h2 class="text-center mb-4" style="color: var(--primary);">Verify OTP</h2>
+        <p class="text-center text-muted mb-4">Enter the 6-digit OTP sent to your email.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="otp">OTP</label>
+                <input type="text" name="otp" id="otp" class="form-control" maxlength="6" required style="text-align: center; letter-spacing: 5px; font-size: 1.5rem;">
+            </div>
+            
+            <button type="submit" class="btn btn-primary mt-2" style="width: 100%;">Verify OTP</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex justify-center align-center" style="min-height: 80vh; flex-direction: column; text-align: center;">
+    <h1 style="font-size: 3rem; margin-bottom: 20px; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Advanced Project Tracker</h1>
+    <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin-bottom: 40px;">
+        A comprehensive platform for students, guides, and coordinators to manage academic projects, milestones, and evaluations seamlessly.
+    </p>
+    
+    <div class="flex gap-4">
+        <a href="{% url 'accounts:register' %}" class="btn btn-primary" style="font-size: 1.1rem; padding: 15px 30px;">Get Started</a>
+        <a href="{% url 'accounts:login' %}" class="btn btn-outline" style="font-size: 1.1rem; padding: 15px 30px;">Login to Dashboard</a>
+    </div>
+</div>
+{% endblock %}
