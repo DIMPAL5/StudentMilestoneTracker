@@ -1,0 +1,186 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}Register Project{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="hero-box mb-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-8">
+
+            <h1 class="fw-bold mb-3">
+                Register New Project
+            </h1>
+
+            <p class="mb-0 fs-5">
+                Submit your innovation idea, create team details
+                and begin milestone tracking instantly.
+            </p>
+
+        </div>
+
+        <div class="col-lg-4 text-center mt-4 mt-lg-0">
+            <i class="bi bi-plus-circle-fill"
+               style="font-size:7rem;opacity:.9;"></i>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FORM -->
+<div class="row justify-content-center">
+
+    <div class="col-lg-9">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header bg-light">
+                <h5 class="mb-0">
+                    Project Submission Form
+                </h5>
+            </div>
+
+            <div class="card-body p-4">
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                    {% endif %}
+
+                    <!-- SECTION 1 -->
+                    <h5 class="text-primary mb-3">
+                        <i class="bi bi-kanban"></i>
+                        Project Details
+                    </h5>
+
+                    <div class="mb-3">
+                        <label class="form-label">Project Title *</label>
+                        {{ form.title }}
+                        <div class="text-danger small">
+                            {{ form.title.errors }}
+                        </div>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Domain *</label>
+                            {{ form.domain }}
+                            <div class="text-danger small">
+                                {{ form.domain.errors }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            {% if form.github_link %}
+                            <label class="form-label">GitHub Link</label>
+                            {{ form.github_link }}
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Description *</label>
+                        {{ form.description }}
+                        <div class="text-danger small">
+                            {{ form.description.errors }}
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2 -->
+                    <h5 class="text-primary mb-3">
+                        <i class="bi bi-people"></i>
+                        Team Details
+                    </h5>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Team Leader *</label>
+                            {{ form.team_leader }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Leader Email *</label>
+                            {{ form.team_leader_email }}
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Leader Phone *</label>
+                            {{ form.team_leader_phone }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            {% if form.demo_link %}
+                            <label class="form-label">Demo Link</label>
+                            {{ form.demo_link }}
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- SECTION 3 -->
+                    <h6 class="text-muted mb-3">
+                        Optional Members
+                    </h6>
+
+                    <div class="row">
+
+                        <div class="col-md-4 mb-3">
+                            {{ form.team_member_2 }}
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            {{ form.team_member_3 }}
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            {{ form.team_member_4 }}
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="mt-4 d-flex flex-wrap gap-2">
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i>
+                            Submit Project
+                        </button>
+
+                        <a href="{% url 'tracker:project_list' %}"
+                           class="btn btn-outline-secondary btn-lg">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

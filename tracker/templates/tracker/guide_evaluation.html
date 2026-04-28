@@ -1,0 +1,58 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}Guide Evaluation - Campus Project Hub{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-warning">
+                <h4 class="mb-0"><i class="bi bi-pencil"></i> Guide Evaluation</h4>
+            </div>
+            <div class="card-body">
+                <h5>{{ project.title }}</h5>
+                <p class="text-muted">
+                    <strong>Domain:</strong> {{ project.domain }} | 
+                    <strong>Team Leader:</strong> {{ project.team_leader }}
+                </p>
+                <hr>
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Rating (1-10) *</label>
+                        {{ form.guide_rating }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Comments & Feedback *</label>
+                        {{ form.guide_comments }}
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-check-circle"></i> Submit Evaluation
+                        </button>
+                        <a href="{% url 'tracker:admin_dashboard' %}" class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">Team Members</div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-person-circle"></i> {{ project.team_leader }}</li>
+                    {% if project.team_member_2 %}<li>{{ project.team_member_2 }}</li>{% endif %}
+                    {% if project.team_member_3 %}<li>{{ project.team_member_3 }}</li>{% endif %}
+                    {% if project.team_member_4 %}<li>{{ project.team_member_4 }}</li>{% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

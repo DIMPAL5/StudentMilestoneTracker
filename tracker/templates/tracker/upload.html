@@ -1,0 +1,81 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}Upload Milestone - Campus Project Hub{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-upload"></i>
+                    Upload Milestone
+                </h4>
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-4">
+                    <h5>{{ project.title }}</h5>
+                    <p class="text-muted mb-0">
+                        Domain: {{ project.domain }}
+                    </p>
+                </div>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Milestone Stage</label>
+                        {{ form.stage }}
+                        <div class="text-danger small">
+                            {{ form.stage.errors }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Upload File</label>
+                        {{ form.file }}
+                        <div class="text-danger small">
+                            {{ form.file.errors }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Remarks</label>
+                        {{ form.remarks }}
+                        <div class="text-danger small">
+                            {{ form.remarks.errors }}
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-cloud-upload"></i>
+                            Submit Milestone
+                        </button>
+
+                        <a href="{% url 'tracker:project_detail' project.pk %}"
+                           class="btn btn-outline-secondary ms-2">
+                            Back
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

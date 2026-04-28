@@ -1,0 +1,182 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}Admin Dashboard - Campus Project Hub{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="hero-box mb-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-8">
+            <h1 class="fw-bold mb-3">
+                Admin Dashboard
+            </h1>
+
+            <p class="mb-0 fs-5">
+                Smart monitoring, project control,
+                guide management and analytics.
+            </p>
+        </div>
+
+        <div class="col-lg-4 text-center mt-4 mt-lg-0">
+            <i class="bi bi-speedometer2"
+               style="font-size:7rem;opacity:.9;"></i>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- KPI -->
+<div class="row mb-5">
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Total Projects</h6>
+                <h2>{{ total|default:"0" }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Guides</h6>
+                <h2>{{ guides|default:"0" }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Completed</h6>
+                <h2>{{ completed|default:"0" }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Success Rate</h6>
+                <h2>95%</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header bg-light">
+        <h5 class="mb-0">
+            <i class="bi bi-lightning-charge"></i>
+            Quick Actions
+        </h5>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-3 mb-3">
+                <a href="{% url 'tracker:project_list' %}"
+                   class="btn btn-primary w-100">
+                    <i class="bi bi-folder"></i><br>
+                    View Projects
+                </a>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <a href="{% url 'tracker:guide_list' %}"
+                   class="btn btn-success w-100">
+                    <i class="bi bi-people"></i><br>
+                    Manage Guides
+                </a>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <a href="{% url 'tracker:coordinator_dashboard' %}"
+                   class="btn btn-dark w-100">
+                    <i class="bi bi-clipboard-check"></i><br>
+                    Coordinator
+                </a>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <a href="{% url 'tracker:export_csv' %}"
+                   class="btn btn-warning w-100">
+                    <i class="bi bi-download"></i><br>
+                    Export CSV
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- INSIGHTS -->
+<div class="row">
+
+    <div class="col-md-6 mb-4">
+
+        <div class="card h-100">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">System Status</h5>
+            </div>
+
+            <div class="card-body">
+
+                <p class="mb-3">
+                    <span class="badge bg-success">Online</span>
+                    Tracking Engine Active
+                </p>
+
+                <p class="mb-3">
+                    <span class="badge bg-primary">Live</span>
+                    Student Registrations Enabled
+                </p>
+
+                <p class="mb-0">
+                    <span class="badge bg-info">Secure</span>
+                    Data Backup Healthy
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6 mb-4">
+
+        <div class="card h-100">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Admin Notes</h5>
+            </div>
+
+            <div class="card-body">
+
+                <ul class="mb-0">
+                    <li>Review pending evaluations</li>
+                    <li>Assign guides for new teams</li>
+                    <li>Track milestone submissions</li>
+                    <li>Export monthly reports</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

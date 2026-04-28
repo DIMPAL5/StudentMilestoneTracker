@@ -1,0 +1,89 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}Guides - Campus Project Hub{% endblock %}
+
+{% block content %}
+
+<div class="row mb-4 align-items-center">
+
+    <div class="col-md-8">
+        <h2>
+            <i class="bi bi-people-fill"></i>
+            Faculty Guides
+        </h2>
+
+        <p class="text-muted mb-0">
+            Project mentors and allocations
+        </p>
+    </div>
+
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a href="{% url 'tracker:admin_dashboard' %}" class="btn btn-outline-secondary">
+            Back
+        </a>
+    </div>
+
+</div>
+
+<div class="row">
+
+{% for guide in guides %}
+<div class="col-md-4 mb-4">
+
+    <div class="card h-100 shadow-sm">
+
+        <div class="card-body">
+
+            <h5 class="card-title">
+                <i class="bi bi-person-badge"></i>
+
+                {{ guide.user.get_full_name|default:guide.user.username }}
+            </h5>
+
+            <p class="mb-3">
+                <strong>Specialization:</strong><br>
+                {{ guide.specialization|default:"Not Added" }}
+            </p>
+
+            <p class="mb-2">
+                <strong>Max Projects:</strong>
+                {{ guide.max_projects }}
+            </p>
+
+            <p class="mb-0">
+                <strong>Assigned:</strong>
+                {{ guide.current_project_count|default:"0" }}
+            </p>
+
+        </div>
+
+        <div class="card-footer bg-white">
+
+            {% if guide.current_project_count < guide.max_projects %}
+                <span class="badge bg-success">Available</span>
+            {% else %}
+                <span class="badge bg-danger">Full</span>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="col-12">
+
+    <div class="alert alert-info text-center shadow-sm">
+        <h5 class="mb-1">No Guides Registered</h5>
+        <p class="mb-0">Please add faculty guide records.</p>
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
